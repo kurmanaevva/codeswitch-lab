@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; node [shape=box,style=rounded,fontname="Arial"]; edge [fontname="Arial",fontsize=10];
+ app [label="app: App, store (composition root),\nlistener middleware"];
+ subgraph cluster_f { label="features"; fontname="Arial"; auth; experiments; analysis; notifications; dashboard; }
+ shared [label="shared: AsyncView, Card, asyncState"]; api [label="shared/api: mock REST API"];
+ app -> {auth experiments analysis notifications}; app -> dashboard [label="props"];
+ {auth experiments analysis notifications dashboard} -> shared;
+ app -> api [label="injects"]; {auth experiments analysis} -> api [style=dashed,label="thunk extra"];
+ {experiments analysis} -> app [style=dotted,label="actions"]; }
